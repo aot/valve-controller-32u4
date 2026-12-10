@@ -9,10 +9,11 @@
   Pin Mapping
   Name      Pin     Function
   INPUT_1   D2      TTL input 1 (INPUT_PULLUP)
-  INPUT_2   D3      TTL input 2 (INPUT_PULLUP)
-  VALVE_1   D4      Solenoid 1 MOSFET driver (active HIGH)
-  VALVE_2   D5      Solenoid 2 MOSFET driver (active HIGH)
-  VALVE_3   D6      Vacuum solenoid MOSFET driver (active HIGH)
+  INPUT_2   D8      TTL input 2 (INPUT_PULLUP)
+  VALVE_1   D4      Solenoid 1 optocoupler LED (active HIGH, sources current)
+  VALVE_2   D5      Solenoid 2 optocoupler LED (active HIGH, sources current)
+  VALVE_3   D6      Vacuum solenoid optocoupler LED (active HIGH, sources current)
+  V3_GND    D7      V3 LED return — OUTPUT driven LOW
 
   Serial commands (USB CDC, 115200; letter + value):
   - 'h': help
@@ -45,9 +46,11 @@ void setup() {
     pinMode(PIN_VALVE_1, OUTPUT);
     pinMode(PIN_VALVE_2, OUTPUT);
     pinMode(PIN_VALVE_3, OUTPUT);
+    pinMode(PIN_VALVE_3_GND, OUTPUT);
     digitalWrite(PIN_VALVE_1, VALVE_OFF);
     digitalWrite(PIN_VALVE_2, VALVE_OFF);
     digitalWrite(PIN_VALVE_3, VALVE_OFF);
+    digitalWrite(PIN_VALVE_3_GND, LOW);
 
     configLoad(&g_cfg);
     valveSmInit(&g_sm);
