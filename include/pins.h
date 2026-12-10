@@ -4,12 +4,14 @@
 
 // Arduino Micro (ATmega32U4) pin map — change here if wiring differs.
 static const uint8_t PIN_INPUT_1 = 2;
-static const uint8_t PIN_INPUT_2 = 3;
+static const uint8_t PIN_INPUT_2 = 8;
 static const uint8_t PIN_VALVE_1 = 4;
 static const uint8_t PIN_VALVE_2 = 5;
 static const uint8_t PIN_VALVE_3 = 6;
+// Local return for V3 optocoupler LED (held LOW as a synthetic GND).
+static const uint8_t PIN_VALVE_3_GND = 7;
 
-// Solenoid driver polarity: HIGH = energized.
+// Valve outputs source current into optocoupler LEDs: HIGH = on.
 static const uint8_t VALVE_ON = 1;
 static const uint8_t VALVE_OFF = 0;
 
